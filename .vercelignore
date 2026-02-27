@@ -1,7 +1,7 @@
 .replit
 replit.nix
 node_modules
-whiteboard-app/client/node_modules
-whiteboard-app/server/node_modules
+client/node_modules
+server/node_modules
 .env
 public

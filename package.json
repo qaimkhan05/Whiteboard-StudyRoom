@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "Enterprise-grade MERN productivity platform",
   "scripts": {
-    "install-all": "npm install --prefix whiteboard-app/server && npm install --prefix whiteboard-app/client",
-    "server": "npm run start --prefix whiteboard-app/server",
-    "client": "npm run start --prefix whiteboard-app/client",
+    "install-all": "npm install --prefix server && npm install --prefix client",
+    "server": "npm run start --prefix server",
+    "client": "npm run start --prefix client",
     "dev": "npm run install-all && concurrently \"npm run server\" \"npm run client\"",
-    "build": "npm install --prefix whiteboard-app/server && npm install --prefix whiteboard-app/client && npm run build --prefix whiteboard-app/client && rm -rf public && mv whiteboard-app/client/build public",
-    "start": "node whiteboard-app/server/server.js"
+    "build": "npm install --prefix server && npm install --prefix client && CI=false npm run build --prefix client && rm -rf public && mv client/build public",
+    "start": "node server/server.js"
   },
   "dependencies": {
     "concurrently": "^8.2.2"

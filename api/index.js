@@ -1,2 +1,2 @@
-const app = require('../whiteboard-app/server/server');
+const app = require('../server/server');
 module.exports = app;
