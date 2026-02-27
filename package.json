@@ -6,7 +6,7 @@
     "install-all": "npm install --prefix whiteboard-app/server && npm install --prefix whiteboard-app/client",
     "server": "npm run start --prefix whiteboard-app/server",
     "client": "npm run start --prefix whiteboard-app/client",
-    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "dev": "npm run install-all && concurrently \"npm run server\" \"npm run client\"",
     "build": "npm install --prefix whiteboard-app/server && npm install --prefix whiteboard-app/client && npm run build --prefix whiteboard-app/client && rm -rf public && mv whiteboard-app/client/build public",
     "start": "node whiteboard-app/server/server.js"
   },
