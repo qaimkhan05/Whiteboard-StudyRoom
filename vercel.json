@@ -7,7 +7,7 @@
     },
     {
       "source": "/(.*)",
-      "destination": "/whiteboard-app/client/$1"
+      "destination": "/public/$1"
     }
   ]
 }
