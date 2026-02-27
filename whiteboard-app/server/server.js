@@ -9,7 +9,11 @@ const { errorHandler } = require('./middleware/errorHandler');
 dotenv.config({ path: '../.env' });
 
 // Connect to database
-connectDB();
+if (process.env.MONGO_URI) {
+  connectDB();
+} else {
+  console.log('MongoDB URI not provided. Skipping database connection...');
+}
 
 const app = express();
 
@@ -39,6 +43,10 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (process.env.NODE_ENV !== 'test' && process.env.VERCEL !== '1') {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+module.exports = app;

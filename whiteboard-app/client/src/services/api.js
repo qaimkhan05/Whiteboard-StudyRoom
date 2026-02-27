@@ -1,7 +1,8 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  // Use a relative URL so the dev server proxy can handle it, or production build can use the same domain.
+  baseURL: process.env.NODE_ENV === 'production' ? '/api' : '/api',
 });
 
 // Add a request interceptor to add token if exists

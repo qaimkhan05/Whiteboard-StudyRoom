@@ -7,7 +7,7 @@
     "server": "npm run start --prefix whiteboard-app/server",
     "client": "npm run start --prefix whiteboard-app/client",
     "dev": "concurrently \"npm run server\" \"npm run client\"",
-    "build": "npm install --prefix whiteboard-app/client && npm run build --prefix whiteboard-app/client",
+    "build": "npm install --prefix whiteboard-app/server && npm install --prefix whiteboard-app/client && npm run build --prefix whiteboard-app/client",
     "start": "node whiteboard-app/server/server.js"
   },
   "dependencies": {

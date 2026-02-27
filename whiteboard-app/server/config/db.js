@@ -6,7 +6,10 @@ const connectDB = async () => {
     console.log(`🚀 MongoDB Ready: ${conn.connection.host}`);
   } catch (error) {
     console.error(`❌ Database Connection Error: ${error.message}`);
-    process.exit(1);
+    // Do not exit in production or serverless environments
+    if (process.env.NODE_ENV !== 'production' && process.env.VERCEL !== '1') {
+      process.exit(1);
+    }
   }
 };
 
