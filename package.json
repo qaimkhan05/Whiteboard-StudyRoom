@@ -7,10 +7,17 @@
     "server": "npm run start --prefix server",
     "client": "npm run start --prefix client",
     "dev": "npm run install-all && concurrently \"npm run server\" \"npm run client\"",
-    "build": "npm install --prefix server && npm install --prefix client && CI=false npm run build --prefix client && rm -rf public && mv client/build public",
+    "build": "npm install --prefix client && CI=false npm run build --prefix client && rm -rf public && mv client/build public",
     "start": "node server/server.js"
   },
   "dependencies": {
-    "concurrently": "^8.2.2"
+    "bcryptjs": "^3.0.3",
+    "concurrently": "^8.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-async-handler": "^1.2.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.2.2"
   }
 }
